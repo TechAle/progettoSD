@@ -1,19 +1,20 @@
 ---
 name: Cinema distribuito
 tagline: Prenotare posti senza venderne due volte lo stesso
-description: Sistema in tre pezzi, database, server REST e client web, per prenotare posti al cinema, con tre processi e due protocolli documentati. Il cuore è il database, con un protocollo di rete suo e un controllo della concorrenza che impedisce a due prenotazioni simultanee di prendere lo stesso posto.
-highlight: Nessun posto venduto due volte
+description: Sistema distribuito in tre processi, database, server REST e client web, con due protocolli documentati. Il cuore è la concorrenza, due prenotazioni simultanee non possono prendere lo stesso posto.
+highlight: 3 processi · 2 protocolli · nessun doppio posto
 stack:
-  - Java
-  - Maven
-  - Jersey
-languages: [Java, JavaScript]
+  linguaggi: [Java, JavaScript]
+  backend: [Jersey]
+  devops: [Maven]
 types: [backend, fullstack, api, concorrenza]
 priority: 3
 status: finished
 start_date: 2023-05
 end_date: 2023-06
 ---
+
+Tre processi che si parlano e un vincolo solo, due persone non possono prenotare lo stesso posto.
 
 ## Contesto
 
@@ -63,7 +64,7 @@ Per questo il controllo e la scrittura stanno dentro lo stesso lock di scrittura
 - **Un lock per proiezione, non uno globale**: due sale diverse possono accettare prenotazioni nello stesso momento. La concorrenza è limitata a dove serve davvero.
 - **Letture in parallelo, scritture esclusive**: chi consulta le proiezioni non blocca gli altri lettori, ma una prenotazione in corso ha accesso esclusivo alla sala.
 - **Lock scritto a mano, non preso dalla libreria**: Java offre `ReentrantReadWriteLock`, ma avevo bisogno di decidere io la politica di equità: il mio conta le richieste di scrittura e le letture consecutive, così una raffica di consultazioni non lascia una prenotazione in attesa per sempre.
-- **Protocollo testuale ispirato a RESP**: si legge e si prova a mano con un client TCP, senza tooling. Il parser gestisce tipi, stringhe ed elenchi.
+- **Protocollo testuale ispirato a RESP** (il formato di risposta di Redis, dove un carattere dice il tipo del dato): si legge e si prova a mano con un client TCP, senza tooling. Il parser gestisce tipi, stringhe ed elenchi.
 - **Dati in memoria da CSV**: il corso riguardava protocolli e architettura, non la persistenza, quindi il database carica i file e tiene lo stato in RAM invece di aggiungere un DBMS.
 
 ## Stato e limiti
