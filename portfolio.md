@@ -7,7 +7,7 @@ stack:
   linguaggi: [Java, JavaScript]
   backend: [Jersey]
   devops: [Maven]
-types: [backend, fullstack, api, concorrenza]
+types: [backend, frontend, fullstack, api, concorrenza]
 priority: 3
 status: finished
 start_date: 2023-05
